@@ -1,9 +1,8 @@
 class Solution
 {
-    vector<int> nextSmall(vector<int> arr, int n)
+    vector<int> nextSmall(vector<int> &arr, int n)
     {
         vector<int> ans(n);
-
         stack<int> st;
         st.push(-1);
 
@@ -19,10 +18,9 @@ class Solution
 
         return ans;
     }
-    vector<int> prevSmall(vector<int> arr, int n)
+    vector<int> prevSmall(vector<int> &arr, int n)
     {
         vector<int> ans(n);
-
         stack<int> st;
         st.push(-1);
 
@@ -39,14 +37,14 @@ class Solution
         return ans;
     }
 
-    int largestRectangleArea(vector<int> arr, int n)
+    int largestRectangleArea(vector<int> &arr, int n)
     {
 
         vector<int> nxt = nextSmall(arr, n); // gets indices for next smaller element
         vector<int> pre = prevSmall(arr, n); // gets indices for previous smaller element
 
         int area = INT_MIN;
-        for (int i = 0; i < n; i++)
+        for (int i = 0; i < n; i++) // for every element
         {
             int len = arr[i];
 
@@ -56,8 +54,7 @@ class Solution
             }
 
             int wid = nxt[i] - pre[i] - 1; // gives the width of max rectangle
-
-            area = max(area, len * wid); // update for maximum rect area
+            area = max(area, len * wid);   // update for max rectangle area
         }
 
         return area;
@@ -66,12 +63,11 @@ class Solution
 public:
     int maximalRectangle(vector<vector<char>> &matrix)
     {
-        int area = INT_MIN;
-
+        int area = 0;
         int n = matrix.size();    // rows
         int m = matrix[0].size(); // cols
 
-        vector<int> his(m, 0); // for efficient integer calculations for rect
+        vector<int> his(m, 0); // for efficient integer calculations for rectangle
 
         for (int i = 0; i < n; i++)
         {
@@ -95,5 +91,6 @@ public:
     }
 };
 
+// Monotonic Stack + DP
 // TC = O(n*m)
 // SC = O(m)
