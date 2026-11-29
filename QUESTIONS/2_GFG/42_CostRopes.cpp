@@ -31,6 +31,6 @@ public:
     }
 };
 
-// Min Heap
+// Min Heap + Greedy
 // TC = O(nlogn)
 // SC = O(n)

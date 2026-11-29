@@ -1,6 +1,6 @@
-https : // www.geeksforgeeks.org/problems/longest-arithmetic-progression1019/1
+// https : // www.geeksforgeeks.org/problems/longest-arithmetic-progression1019/1
 
-        class Solution
+class Solution
 {
 public:
     int lengthOfLongestAP(vector<int> &arr)
