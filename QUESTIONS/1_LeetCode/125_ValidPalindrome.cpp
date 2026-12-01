@@ -4,20 +4,17 @@ public:
     bool isPalindrome(string s)
     {
         string S1 = "";
-        if (S1 == s)
-            return true; // empyt string is always palindrome
 
         for (char &c : s)
         {
             if (isupper(c))
+            {
                 c = tolower(c); // converting uppercase letters to lowercase
-        }
-        int i = 0;
-        while (i < s.size())
-        {
-            if (islower(s[i]) || isdigit(s[i]))
-                S1.push_back(s[i]); // removing non-alphanumeric characters
-            i++;
+            }
+            if (isalnum(c))
+            {
+                S1.push_back(c); // filtering alphanumeric characters
+            }
         }
 
         int j = 0, k = S1.size() - 1;
@@ -37,3 +34,7 @@ public:
         return true;
     }
 };
+
+// String Functions + Two Pointers
+// TC = O(n), n = s.length()
+// SC = O(n)

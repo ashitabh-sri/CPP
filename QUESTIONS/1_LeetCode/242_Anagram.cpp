@@ -3,27 +3,30 @@ class Solution
 public:
     bool isAnagram(string s, string t)
     {
-        vector<int> A(26, 0), B(26, 0);
-
-        for (char c : s)
-        {
-            A[c - 'a']++;
-        }
-        for (char c : t)
-        {
-            B[c - 'a']++;
-        }
-
-        if (A == B)
-        {
-            return true;
-        }
-        else
+        if (s.size() != t.size())
         {
             return false;
         }
+
+        vector<int> frq(26, 0);
+        for (int i = 0; i < (int)s.size(); i++)
+        {
+            frq[s[i] - 'a']++;
+            frq[t[i] - 'a']--;
+        }
+
+        for (int i = 0; i < 26; i++)
+        {
+            if (frq[i] != 0)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 };
 
+// Hashing
 // TC = O(n)
 // SC = O(1)
