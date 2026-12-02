@@ -3,13 +3,16 @@ class Solution
 public:
     bool isAnagram(string s, string t)
     {
-        if (s.size() != t.size())
+        int n = s.size();
+
+        // Edge Case
+        if (n != t.size())
         {
             return false;
         }
 
-        vector<int> frq(26, 0);
-        for (int i = 0; i < (int)s.size(); i++)
+        int frq[26] = {0};
+        for (int i = 0; i < n; i++)
         {
             frq[s[i] - 'a']++;
             frq[t[i] - 'a']--;
@@ -27,6 +30,6 @@ public:
     }
 };
 
-// Hashing
+// Frequency Counting
 // TC = O(n)
 // SC = O(1)
